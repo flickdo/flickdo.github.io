@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'">
+<title>FlickDo — Learn Japanese flick typing</title>
+<meta name="description" content="Type your first 3 Japanese words with flicks, right here. FlickDo is coming soon to iOS.">
+<meta name="theme-color" content="#F2BD20">
+<meta name="color-scheme" content="only light">
+<link rel="canonical" href="https://flickdo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flickdo.github.io/">
+<meta property="og:title" content="FlickDo — Learn Japanese flick typing">
+<meta property="og:description" content="Try 3 words in your browser. Coming soon to iOS.">
+<meta property="og:image" content="https://flickdo.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/baloo2-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <header class="hero">
+    <img class="icon" src="img/icon-180.png" width="104" height="104" alt="">
+    <h1>FlickDo</h1>
+    <p class="tag">Learn Japanese flick typing</p>
+    <p class="sub">Every flick is a sword slash. <strong>Coming soon to iOS.</strong></p>
+    <div class="cta">
+      <a class="btn dark" href="#demo">Try 3-word demo</a>
+      <a class="btn" href="#notify">Notify me on launch</a>
+    </div>
+  </header>
+
+  <section id="demo" class="demo" aria-label="3-word flick typing demo">
+    <noscript><p class="nojs">Turn on JavaScript to try the flick demo.</p></noscript>
+
+    <div id="game" hidden>
+      <div class="bar">
+        <span class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="count">Word 1 of 3</span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="bamboo" id="bamboo" aria-hidden="true">
+          <img src="img/stand.webp" width="74" height="211" alt="">
+          <img class="low" src="img/culm.webp" width="74" height="211" alt="">
+          <img class="high" src="img/culm.webp" width="74" height="211" alt="">
+        </div>
+        <i class="slash" id="slash" aria-hidden="true"></i>
+        <div class="card" id="card">
+          <div class="word" id="word" lang="ja"></div>
+          <div class="read"><b id="romaji"></b> <span id="meaning"></span></div>
+        </div>
+        <img class="pal" id="pal" src="img/onigiri-point.webp" width="104" height="86" alt="">
+        <p class="bubble" id="bubble"></p>
+      </div>
+      <div class="kb" id="kb" lang="ja" role="group" aria-label="Japanese flick keyboard"></div>
+    </div>
+
+    <div id="done" class="done" hidden>
+      <img src="img/onigiri-cheer.webp" width="190" height="170" alt="">
+      <h2>You just <span class="keep">flick-typed</span> Japanese!</h2>
+      <p class="words" lang="ja"><span>ねこ</span><span>すし</span><span>みず</span></p>
+      <p id="stats"></p>
+      <a class="btn gold" href="#notify">Get notified when FlickDo launches on iOS</a>
+      <button class="link" id="again" type="button">Play again</button>
+    </div>
+    <p class="sr" id="say" role="status"></p>
+  </section>
+</div>
+
+<section id="notify" class="notify">
+  <div class="pitch">
+    <img src="img/onigiri-hello.webp" width="132" height="123" alt="">
+    <div>
+      <h2>Get notified when FlickDo launches on iOS</h2>
+      <p>Learn the iPhone kana keyboard, cut down yokai with every flick, and travel old Japan with your onigiri partner.</p>
+    </div>
+  </div>
+
+  <form id="form" action="https://formsubmit.co/FlickDo2026@gmail.com" method="post">
+    <input type="hidden" name="_subject" value="FlickDo Waitlist Signup">
+    <input type="hidden" name="_template" value="table">
+    <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true"></label></div>
+
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="email-error">
+    <p class="error" id="email-error" hidden></p>
+
+    <label for="why">What made you want to try FlickDo? <span>(Optional)</span></label>
+    <textarea id="why" name="What made you want to try FlickDo?" rows="2" maxlength="1000"></textarea>
+
+    <label for="wish">Any features you'd love to see? <span>(Optional)</span></label>
+    <textarea id="wish" name="Any features you'd love to see?" rows="2" maxlength="1000"></textarea>
+
+    <button class="btn gold" id="send" type="submit">Notify me on launch</button>
+    <p class="fine">We'll only use your email to notify you when FlickDo launches on iOS (delivered via FormSubmit).</p>
+    <div class="fail" id="fail" role="alert" hidden>
+      <p id="fail-text"></p>
+      <a href="mailto:FlickDo2026@gmail.com?subject=FlickDo%20Waitlist%20Signup">Email us instead</a>
+    </div>
+  </form>
+
+  <div class="thanks" id="thanks" tabindex="-1" hidden>
+    <img src="img/onigiri-cheer.webp" width="146" height="131" alt="">
+    <h3>You're on the list!</h3>
+    <p>We'll email you when FlickDo launches on iOS. Until then, new words are on <a href="https://www.instagram.com/flick_do/">Instagram</a>, <a href="https://www.tiktok.com/@flickdo">TikTok</a> and <a href="https://www.youtube.com/@flickdo">YouTube</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <nav aria-label="Footer">
+    <a href="https://flickdo.github.io/legal/privacy.html">Privacy Policy</a>
+    <a href="https://flickdo.github.io/legal/support.html">Support</a>
+    <a href="https://www.instagram.com/flick_do/">Instagram</a>
+    <a href="https://www.youtube.com/@flickdo">YouTube</a>
+    <a href="https://www.tiktok.com/@flickdo">TikTok</a>
+  </nav>
+</footer>
+</body>
+</html>
