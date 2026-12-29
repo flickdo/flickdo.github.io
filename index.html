@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
 <title>FlickDo — Learn Japanese flick typing</title>
-<meta name="description" content="Type your first 3 Japanese words with flicks, right here. FlickDo is coming soon to iOS.">
+<meta name="description" content="Type your first 3 Japanese words with flicks, right here. FlickDo for iPhone is free to start on the App Store.">
+<meta name="apple-itunes-app" content="app-id=6802661948">
 <meta name="theme-color" content="#F2BD20">
 <meta name="color-scheme" content="only light">
 <link rel="canonical" href="https://flickdo.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flickdo.github.io/">
 <meta property="og:title" content="FlickDo — Learn Japanese flick typing">
-<meta property="og:description" content="Try 3 words in your browser. Coming soon to iOS.">
+<meta property="og:description" content="Try 3 words in your browser. Free to start on the App Store.">
 <meta property="og:image" content="https://flickdo.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon-64.png">
@@ -28,10 +29,12 @@
     <img class="icon" src="img/icon-180.png" width="104" height="104" alt="">
     <h1>FlickDo</h1>
     <p class="tag">Learn Japanese flick typing</p>
-    <p class="sub">Every flick is a sword slash. <strong>Coming soon to iOS.</strong></p>
+    <p class="sub">Every flick is a sword slash.</p>
     <div class="cta">
-      <a class="btn dark" href="#demo">Try 3-word demo</a>
-      <a class="btn" href="#notify">Notify me on launch</a>
+      <a class="badge" href="https://apps.apple.com/app/id6802661948"><img src="img/app-store-badge.svg" width="180" height="60" alt="Download on the App Store"></a>
+      <p class="price">For iPhone. Free to start.</p>
+      <p class="region">Not yet available in the EU, UK and some other countries.</p>
+      <a class="btn" href="#demo">Try 3-word demo</a>
     </div>
   </header>
 
@@ -65,49 +68,29 @@
       <h2>You just <span class="keep">flick-typed</span> Japanese!</h2>
       <p class="words" lang="ja"><span>ねこ</span><span>すし</span><span>みず</span></p>
       <p id="stats"></p>
-      <a class="btn gold" href="#notify">Get notified when FlickDo launches on iOS</a>
+      <a class="btn gold" href="https://apps.apple.com/app/id6802661948">Get FlickDo on the <span class="keep">App Store</span></a>
+      <p class="region">Not yet available in the EU, UK and some other countries.</p>
       <button class="link" id="again" type="button">Play again</button>
     </div>
     <p class="sr" id="say" role="status"></p>
   </section>
 </div>
 
-<section id="notify" class="notify">
+<section id="get" class="get">
   <div class="pitch">
     <img src="img/onigiri-hello.webp" width="132" height="123" alt="">
     <div>
-      <h2>Get notified when FlickDo launches on iOS</h2>
+      <h2>Keep flicking with FlickDo</h2>
       <p>Learn the iPhone kana keyboard, cut down yokai with every flick, and travel old Japan with your onigiri partner.</p>
     </div>
   </div>
-
-  <form id="form" action="https://formsubmit.co/FlickDo2026@gmail.com" method="post">
-    <input type="hidden" name="_subject" value="FlickDo Waitlist Signup">
-    <input type="hidden" name="_template" value="table">
-    <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true"></label></div>
-
-    <label for="email">Email address</label>
-    <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="email-error">
-    <p class="error" id="email-error" hidden></p>
-
-    <label for="why">What made you want to try FlickDo? <span>(Optional)</span></label>
-    <textarea id="why" name="What made you want to try FlickDo?" rows="2" maxlength="1000"></textarea>
-
-    <label for="wish">Any features you'd love to see? <span>(Optional)</span></label>
-    <textarea id="wish" name="Any features you'd love to see?" rows="2" maxlength="1000"></textarea>
-
-    <button class="btn gold" id="send" type="submit">Notify me on launch</button>
-    <p class="fine">We'll only use your email to notify you when FlickDo launches on iOS (delivered via FormSubmit).</p>
-    <div class="fail" id="fail" role="alert" hidden>
-      <p id="fail-text"></p>
-      <a href="mailto:FlickDo2026@gmail.com?subject=FlickDo%20Waitlist%20Signup">Email us instead</a>
-    </div>
-  </form>
-
-  <div class="thanks" id="thanks" tabindex="-1" hidden>
-    <img src="img/onigiri-cheer.webp" width="146" height="131" alt="">
-    <h3>You're on the list!</h3>
-    <p>We'll email you when FlickDo launches on iOS. Until then, new words are on <a href="https://www.instagram.com/flick_do/">Instagram</a>, <a href="https://www.tiktok.com/@flickdo">TikTok</a> and <a href="https://www.youtube.com/@flickdo">YouTube</a>.</p>
+  <div class="plan">
+    <h3>Free</h3>
+    <p>Phases 1–5, the first stage of every later phase, the Dojo and the daily challenges.</p>
+    <h3>Premium</h3>
+    <p>Unlocks every stage. Monthly or one-time purchase.</p>
+    <a class="btn gold" href="https://apps.apple.com/app/id6802661948">Get FlickDo on the <span class="keep">App Store</span></a>
+    <p class="region">Not yet available in the EU, UK and some other countries.</p>
   </div>
 </section>
 </main>
@@ -120,6 +103,7 @@
     <a href="https://www.youtube.com/@flickdo">YouTube</a>
     <a href="https://www.tiktok.com/@flickdo">TikTok</a>
   </nav>
+  <p>Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions.</p>
 </footer>
 </body>
 </html>

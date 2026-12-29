@@ -225,8 +225,6 @@
     if (press) { var before = endPress(); commit(before.key, before.dir); }
     if (phase === 'between') leaveWord();
     if (phase !== 'play' || !node) return;
-    var active = document.activeElement;
-    if (active && /^(INPUT|TEXTAREA)$/.test(active.tagName)) active.blur();
     var key = node.dataset.key;
     if (!startedAt) startedAt = performance.now();
     press = {
@@ -336,79 +334,5 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!press) showHint(); });
   }
 
-  /* ---------------- Sign-up form ---------------- */
-
-  var ENDPOINT = 'https://formsubmit.co/ajax/FlickDo2026@gmail.com';
-  var TIMEOUT_MS = 20000;
-
-  function initForm() {
-    var form = $('form'), email = $('email'), send = $('send'), sending = false, joined = false;
-    var label = send.textContent;
-    form.noValidate = true;     // our own message instead of the browser's bubble
-
-    function emailError(text) {
-      $('email-error').textContent = text;
-      $('email-error').hidden = !text;
-      if (text) email.setAttribute('aria-invalid', 'true'); else email.removeAttribute('aria-invalid');
-    }
-    function fail(text) {
-      $('fail-text').textContent = text;
-      $('fail').hidden = !text;
-    }
-    email.addEventListener('input', function () { emailError(''); });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (sending || joined) return;
-      fail('');
-      email.value = email.value.trim();
-      if (!email.checkValidity() || !/\.[^.@\s]+$/.test(email.value)) {
-        emailError(email.value ? 'Please check your email address.' : 'Please enter your email address.');
-        email.focus();
-        return;
-      }
-      emailError('');
-
-      var data = {};
-      new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
-
-      sending = true;
-      send.disabled = true;
-      send.textContent = 'Sending…';
-      var stop = new AbortController();
-      var limit = setTimeout(function () { stop.abort(); }, TIMEOUT_MS);
-
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data),
-        signal: stop.signal
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (body) { return { ok: res.ok, body: body || {} }; });
-      }).then(function (r) {
-        // FormSubmit answers 200 with success: "false" (a string) when the form is not activated yet.
-        if (r.ok && String(r.body.success) === 'true') {
-          joined = true;
-          form.hidden = true;
-          $('thanks').hidden = false;
-          $('thanks').focus({ preventScroll: true });
-          $('thanks').scrollIntoView({ block: 'center' });
-        } else if (/activat/i.test(String(r.body.message))) {
-          fail('Sign-ups are not open yet, so this was not saved. Please try again later, or send us a quick email.');
-        } else {
-          fail('Something went wrong on our side. Please try again in a minute.');
-        }
-      }).catch(function () {
-        fail('We could not confirm your sign-up. Check your connection and try again.');
-      }).then(function () {
-        clearTimeout(limit);
-        sending = false;
-        send.disabled = false;
-        send.textContent = label;
-      });
-    });
-  }
-
-  initForm();
   initDemo();
 })();
